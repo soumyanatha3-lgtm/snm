@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    {% block title %}<title>Dashboard</title>{% endblock %}
+    <link rel="stylesheet" href="/static/dashboard.css">
+    {% block addcss %}{% endblock %}
+</head>
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    {% for message in messages %}
+      <b>{{ message }}</b>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+<body>
+<div class="navbar">
+
+    <div class="logo">SNM APP</div>
+    <div class="main"><h2>soumyanatha3@gmail.com</h2></div>
+
+    <ul class="nav-links">
+
+        <!-- Notes Dropdown -->
+        <li class="dropdown">
+            <button type="button" class="dropbtn">Notes ▾</button>
+            <div class="dropdown-content">
+                <a href="{{url_for('addnotes')}}">Add Notes</a>
+                <a href="{{url_for('viewallnotes')}}">View All Notes</a>
+                <a href="{{url_for('getexceldata')}}">Get Excel</a>
+            </div>
+        </li>
+
+        <!-- Files Dropdown -->
+        <li class="dropdown">
+            <button class="dropbtn">Files ▾</button>
+            <div class="dropdown-content">
+                <a href="{{url_for('uploadfiles')}}">Upload Files</a>
+                <a href="{{url_for('viewallfiles')}}">View All Files</a>
+            </div>
+        </li>
+
+        <!-- Search -->
+        <li>
+            <form method="post" action="{{url_for('search')}}">
+            <input type="text" name="search_value" placeholder="Search..." class="search-box">
+            </form>
+        </li>
+
+        <!-- Logout -->
+        <li>
+            <a href="{{url_for('logout')}}" class="logout">Logout</a>
+        </li>
+
+    </ul>
+
+</div>
+
+{% block content %}{% endblock %}
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+    const buttons = document.querySelectorAll(".dropbtn");
+
+    buttons.forEach(button => {
+        button.addEventListener("click", function(e){
+            e.stopPropagation();
+
+            const dropdown = this.nextElementSibling;
+
+            document.querySelectorAll(".dropdown-content").forEach(menu => {
+                if(menu !== dropdown){
+                    menu.style.display = "none";
+                }
+            });
+
+            dropdown.style.display =
+                dropdown.style.display === "block" ? "none" : "block";
+        });
+    });
+
+    document.addEventListener("click", function(){
+        document.querySelectorAll(".dropdown-content").forEach(menu => {
+            menu.style.display = "none";
+        });
+    });
+
+});
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+{% extends 'dashboard.html' %}
+
+{% block title %}
+<title>View All Files</title>
+{% endblock %}
+
+{% block addcss %}
+<link rel="stylesheet" href="/static/viewallfiles.css">
+{% endblock %}
+
+{% block content %}
+
+<div class="viewallfiles-page">
+    <div class="table-container">
+        <table class="files-table">
+            <thead>
+                <tr>
+                    <th>File ID</th>
+                    <th>Filename</th>
+                    <th>Created At</th>
+                    <th>View</th>
+                    <th>Download</th>
+                    <th>Delete</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for f in files %}
+                <tr>
+                    <td>{{ f[0] }}</td>
+                    <td>{{ f[1] }}</td>
+                    <td>{{ f[2] }}</td>
+                    <td><a href="{{ url_for('viewfile', fid=f[0]) }}" class="btn view-btn">View</a></td>
+                    <td><a href="{{ url_for('downloadfile', fid=f[0]) }}" class="btn download-btn">Download</a></td>
+                    <td><a href="{{ url_for('deletefile', fid=f[0]) }}" class="btn delete-btn">Delete</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

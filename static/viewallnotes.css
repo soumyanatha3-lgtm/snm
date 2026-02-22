@@ -1,0 +1,41 @@
+.notes-container{
+    padding:60px;
+    width: 600px;
+    margin: 80px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px #1e293b;
+    height: 300px;
+}
+
+.notes-container h2{
+    margin-bottom:25px;
+    color:#1e293b;
+    text-align:left;
+    margin-bottom: 20px;
+}
+.note-box h3{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding-top: 55px;
+
+}
+.notes-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+.notes-table th,
+.notes-table td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:center;
+}
+
+.notes-table th{
+    background:#1e293b;
+    color:white;
+}
